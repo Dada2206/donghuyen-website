@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Công ty TNHH Thương mại và Dịch vụ Đông Huyền — Cung ứng đồng & hợp kim đồng chất lượng cao</title>
+<style>
+  :root{
+    --copper:#B87333;
+    --copper-light:#d99a5b;
+    --navy:#0e1b2e;
+    --navy-2:#16283f;
+    --cream:#faf6f1;
+    --text:#2a2a2a;
+    --muted:#6b7280;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--text);background:#fff;line-height:1.6}
+  a{text-decoration:none}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* ===== Top bar ===== */
+  .topbar{background:var(--navy);color:#cfd8e3;font-size:13px;padding:6px 0}
+  .topbar .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .topbar span{opacity:.9}
+
+  /* ===== Navbar ===== */
+  header{background:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.08);transition:transform .35s ease}
+  /* cuộn xuống -> header trượt lên ẩn đi; cuộn lên -> hiện lại */
+  header.header-hidden{transform:translateY(-100%)}
+  @media (prefers-reduced-motion: reduce){
+    header{transition:none}
+    .reveal{opacity:1}
+    .about-photo img{transition:none}
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;color:var(--navy)}
+  .logo img{display:block;width:300px;max-width:100%;height:auto;max-height:58px;object-fit:contain}
+  footer .logo img{width:280px;max-width:100%;height:auto;max-height:none}
+  @media(max-width:900px){.logo img{width:clamp(220px,45vw,300px)}}
+  @media(max-width:520px){
+    .logo img{width:195px;max-height:none}
+    nav{gap:8px;padding:8px 0}
+    nav > .btn{font-size:12px;padding:9px 10px;white-space:nowrap}
+  }
+  @media(max-width:400px){
+    .logo img{width:175px}
+    nav > .btn{font-size:11px;padding:8px 9px}
+  }
+  .nav-links{display:flex;gap:28px;align-items:center;list-style:none}
+  .nav-links a{color:var(--navy);font-weight:600;font-size:15px;transition:.2s}
+  .nav-links a:hover{color:var(--copper)}
+  .btn{display:inline-block;padding:12px 26px;border-radius:8px;font-weight:700;font-size:15px;transition:.2s;cursor:pointer;border:none}
+  .btn-copper{background:linear-gradient(135deg,var(--copper),#9a5f26);color:#fff}
+  .btn-copper:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(184,115,51,.4)}
+  .btn-outline{border:2px solid var(--copper);color:var(--copper);background:transparent;padding:10px 24px}
+  .btn-outline:hover{background:var(--copper);color:#fff}
+
+  /* ===== Fixed background layer (ảnh đứng yên khi cuộn trang) ===== */
+  .bg-fixed{position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(14,27,46,.78),rgba(14,27,46,.45)),url('BG01.jpg') center/cover no-repeat}
+
+  /* ===== Hero ===== */
+  .hero{background:transparent;color:#fff;padding:130px 0 110px;text-align:center}
+  .hero h1{text-shadow:0 2px 14px rgba(0,0,0,.5);font-size:48px;line-height:1.15;margin:18px auto 22px;font-weight:800;max-width:820px}
+  .hero h1 em{color:var(--copper-light);font-style:normal}
+  .hero p{text-shadow:0 1px 10px rgba(0,0,0,.5);color:#eef2f7;font-size:18px;max-width:640px;margin:0 auto}
+  .badge{display:inline-block;background:rgba(184,115,51,.2);border:1px solid var(--copper);color:var(--copper-light);padding:6px 16px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:1px}
+  .hero-ind{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px auto 0;max-width:720px}
+  .hero-ind span{padding:7px 16px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.1);color:#eef2f7;font-size:14px;font-weight:600;letter-spacing:.3px;backdrop-filter:blur(3px);text-shadow:0 1px 8px rgba(0,0,0,.4)}
+  .hero-cta{display:flex;gap:16px;margin-top:26px;justify-content:center;flex-wrap:wrap}
+
+  /* ===== Stats ===== */
+  .stats{background:var(--navy);color:#fff;padding:36px 0}
+  .stats .container{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+  .stat h2{font-size:38px;color:var(--copper-light);font-weight:800}
+  .stat p{color:#b9c4d2;font-size:14px}
+
+  /* ===== Sections ===== */
+  section{padding:80px 0}
+  /* các section không nền riêng phải đặc, để lớp nền fixed không lộ ra sau */
+  #ve-chung-toi,#lien-he{background:#fff}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 52px}
+  .section-head .badge{background:rgba(184,115,51,.08);color:var(--copper)}
+  .section-head h2{font-size:34px;color:var(--navy);margin:14px 0 10px;font-weight:800}
+  .section-head p{color:var(--muted)}
+
+  /* Products */
+  .products{background:var(--cream)}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.06);transition:.25s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(0,0,0,.12)}
+  .card-img{height:190px;background:linear-gradient(135deg,#8a5320,var(--copper));display:flex;align-items:center;justify-content:center;font-size:56px;color:rgba(255,255,255,.85);overflow:hidden}
+  .card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+  .card:hover .card-img img{transform:scale(1.06)}
+  .products-more{text-align:center;margin-top:46px}
+  .products-more .more-line{color:var(--muted);font-size:15px;max-width:660px;margin:0 auto 20px;line-height:1.75}
+  .products-more .more-line span{color:var(--copper);margin:0 6px;font-size:13px}
+  .card-body{padding:24px}
+  .card-body h3{color:var(--navy);font-size:19px;margin-bottom:8px}
+  .card-body p{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+
+  /* Why us — 2 cột ảnh + nội dung */
+  .about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+  .about-img{position:relative}
+  .about-photo{position:relative;overflow:hidden;border-radius:16px;height:440px;box-shadow:0 18px 44px rgba(14,27,46,.22)}
+  .about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .9s ease,transform .6s ease}
+  .about-photo img.on{opacity:1}
+  .about-img:hover .about-photo img{transform:scale(1.07)}
+  .slide-dots{position:absolute;bottom:12px;left:0;right:0;display:flex;gap:8px;justify-content:flex-end;padding-right:14px;z-index:5}
+  .slide-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border:0;border-radius:50%;background:rgba(14,27,46,.55);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s;padding:0;backdrop-filter:blur(3px)}
+  .slide-arrow svg{display:block}
+  .slide-arrow:hover{background:var(--copper)}
+  .slide-arrow.prev{left:12px}
+  .slide-arrow.next{right:12px}
+  .slide-dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.45);cursor:pointer;padding:0;transition:.3s}
+  .slide-dots button.on{background:#fff;transform:scale(1.3)}
+  .about-float{position:absolute;left:-16px;bottom:-20px;background:linear-gradient(135deg,var(--copper),#8a5320);color:#fff;padding:16px 22px;border-radius:12px;display:flex;gap:14px;align-items:center;box-shadow:0 12px 28px rgba(138,83,32,.4)}
+  .about-float b{font-size:36px;font-weight:800;line-height:1}
+  .about-float span{font-size:12.5px;line-height:1.4;opacity:.95}
+  .about-text h2{font-size:33px;color:var(--navy);margin:14px 0 12px;font-weight:800;line-height:1.25}
+  .about-text>p{color:var(--muted);font-size:15.5px}
+  .check-list{list-style:none;margin-top:20px}
+  .check-list li{margin-bottom:15px;padding-left:34px;position:relative;color:var(--muted);font-size:15px}
+  .check-list li::before{content:"✔";position:absolute;left:0;top:0;color:var(--copper);font-weight:900;font-size:17px}
+  .check-list b{color:var(--navy)}
+
+  /* ===== Motion: reveal khi cuộn ===== */
+  .reveal{opacity:0}
+  /* backwards (thay vì both): sau khi animation kết thúc, trả transform về none
+     để hover zoom/nâng card hoạt động lại, và class .visible có thể bật tắt lại để replay */
+  .reveal.visible{opacity:1;animation:revealL .8s cubic-bezier(.22,.61,.36,1) backwards}
+  .reveal.from-right.visible{animation-name:revealR}
+  .reveal.from-up.visible{animation-name:revealU}
+  @keyframes revealL{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes revealR{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes revealU{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:translateY(0)}}
+
+  /* Certifications */
+  .certs{background:var(--navy);color:#fff}
+  .certs .container{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;align-items:stretch}
+  .cert-card{flex:1 1 280px;max-width:360px;border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:24px 26px;background:rgba(255,255,255,.04)}
+  .cert-card .cert-tag{display:inline-block;color:var(--copper-light);font-weight:800;letter-spacing:2px;font-size:13px;margin-bottom:10px}
+  .cert-card h3{font-size:17px;margin:0 0 8px;color:#fff}
+  .cert-card p{font-size:14px;line-height:1.65;color:#c9d4e2;margin:0}
+  .certs-note{width:100%;text-align:center;font-size:13.5px;color:#9fb0c4;margin:6px 0 0}
+
+  /* CTA — nền ảnh BG02 */
+  .cta{background:linear-gradient(rgba(14,27,46,.80),rgba(138,83,32,.72)),url('BG02.jpg') center/cover no-repeat;color:#fff;text-align:center}
+  .cta h2{font-size:32px;margin-bottom:12px;font-weight:800}
+  .cta p{opacity:.92;max-width:560px;margin:0 auto 28px}
+  .btn-white{background:#fff;color:var(--copper)}
+  .btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+
+  /* Hiệu ứng sáng lướt qua bề mặt kim loại cho nút CTA */
+  .btn-shine{position:relative;overflow:hidden;isolation:isolate}
+  .btn-shine::after{content:"";position:absolute;top:0;left:0;width:55%;height:100%;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.55) 50%,transparent 100%);transform:translateX(-230%) skewX(-25deg);animation:shineSweep 5.7s ease-in-out infinite;pointer-events:none}
+  @keyframes shineSweep{
+    0%{transform:translateX(-230%) skewX(-25deg)}
+    42%,100%{transform:translateX(330%) skewX(-25deg)}
+  }
+  @media (prefers-reduced-motion: reduce){.btn-shine::after{animation:none;display:none}}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:stretch}
+  .contact-info{display:flex;flex-direction:column}
+  .contact-info > .badge{align-self:flex-start}
+  .contact-info h2{font-size:30px;color:var(--navy);margin-bottom:16px;font-weight:800}
+  .info-item{display:flex;gap:14px;margin-bottom:18px;font-size:15px}
+  .info-item .icon{font-size:20px;color:var(--copper)}
+  form{background:var(--cream);padding:32px;border-radius:14px}
+  form label{display:block;font-weight:700;font-size:13.5px;color:var(--navy);margin:14px 0 6px}
+  form input,form select,form textarea{width:100%;padding:12px 14px;border:1px solid #ddd;border-radius:8px;font-size:15px;font-family:inherit;background:#fff}
+  form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--copper)}
+  form .btn{width:100%;margin-top:20px}
+
+  /* ===== Bản đồ ===== */
+  .map-wrap{margin-top:auto;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(14,27,46,.14)}
+  .map-wrap iframe{display:block;width:100%;height:240px;border:0}
+  .map-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--navy);color:#cfd8e3;font-size:13px;flex-wrap:wrap}
+  .map-bar a{color:var(--copper-light);font-weight:700}
+  .map-bar a:hover{text-decoration:underline}
+
+  /* Footer */
+  footer{background:var(--navy);color:#9fb0c4;padding:56px 0 24px;font-size:14px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px}
+  footer h4{color:#fff;margin-bottom:14px;font-size:15px}
+  footer ul{list-style:none}
+  footer li{margin-bottom:8px}
+  footer a{color:#9fb0c4}
+  footer a:hover{color:var(--copper-light)}
+  .copyright{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;text-align:center;font-size:13px}
+
+  /* ===== Nút trở về đầu trang ===== */
+  .to-top{position:fixed;right:26px;bottom:26px;width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,var(--copper),#8a5320);color:#fff;font-size:22px;font-weight:900;box-shadow:0 10px 26px rgba(138,83,32,.45);z-index:200;opacity:0;transform:translateY(16px) scale(.8);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+  .to-top.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+
+  /* Nút nổi Zalo & gọi điện — luôn hiện, ẩn khi tới section Liên hệ */
+  .fab-call,.fab-zalo{position:fixed;right:26px;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 10px 26px rgba(14,27,46,.35);z-index:200;transition:opacity .35s ease,transform .35s ease}
+  .fab-call{bottom:90px;background:linear-gradient(135deg,#27ae60,#1e8e4e);color:#fff}
+  .fab-zalo{bottom:154px;background:#fff;padding:0;overflow:hidden}
+  .fab-zalo img{width:100%;height:100%;display:block;border-radius:50%}
+  .fab-call:hover,.fab-zalo:hover{transform:translateY(-3px)}
+  body.at-contact .fab-call,body.at-contact .fab-zalo{opacity:0;transform:translateY(16px) scale(.8);pointer-events:none}
+  @media(max-width:900px){.fab-call,.fab-zalo,.to-top{right:16px}}
+  .to-top:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 14px 32px rgba(138,83,32,.55)}
+  .to-top:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+
+  /* Popup cam on sau khi gui form */
+  .thanks-modal{position:fixed;inset:0;z-index:300;background:rgba(14,27,46,.62);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
+  .thanks-modal.show{opacity:1;visibility:visible}
+  .thanks-box{background:#fff;border-radius:16px;max-width:460px;width:100%;padding:34px 30px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);transform:translateY(14px) scale(.97);transition:transform .3s ease}
+  .thanks-modal.show .thanks-box{transform:none}
+  .thanks-icon{font-size:46px;line-height:1;margin-bottom:12px}
+  .thanks-box h3{color:var(--navy);font-size:22px;margin-bottom:10px;line-height:1.35}
+  .thanks-box p{color:var(--muted);font-size:14.5px;margin-bottom:6px}
+  .thanks-box .thanks-sub{font-size:13.5px}
+  .thanks-actions{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:18px}
+  .thanks-actions .btn{font-size:14px;padding:10px 18px}
+  .thanks-close{background:none;border:none;color:var(--muted);font-size:13.5px;cursor:pointer;text-decoration:underline;font-family:inherit}
+
+  /* Responsive */
+  @media(max-width:900px){
+    .hero{padding:90px 0 80px}
+    .grid-3,.contact-grid,.foot-grid{grid-template-columns:1fr}
+    .map-wrap{margin-top:28px}
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .about-photo{height:300px}
+    .stats .container{grid-template-columns:repeat(2,1fr)}
+    .hero h1{font-size:34px}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-fixed" aria-hidden="true"></div>
+
+<div class="topbar">
+  <div class="container">
+    <span>📞 Hotline: <a href="tel:0986776667" style="color:inherit;font-weight:700;text-decoration:none">0986 776 667</a> &nbsp;|&nbsp; ✉️ <a href="mailto:donghuyen1967@gmail.com" style="color:inherit;font-weight:700;text-decoration:none">donghuyen1967@gmail.com</a></span>
+  </div>
+</div>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#">
+        <img src="logo.png" alt="Công ty TNHH Thương mại và Dịch vụ Đông Huyền — Đồng cathode, hợp kim đồng & thiếc">
+      </a>
+      <ul class="nav-links">
+        <li><a href="#san-pham">Sản phẩm</a></li>
+        <li><a href="#ve-chung-toi">Về chúng tôi</a></li>
+        <li><a href="#lien-he">Liên hệ</a></li>
+      </ul>
+      <a class="btn btn-copper btn-shine" href="#lien-he">Nhận báo giá nhanh</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <span class="badge">NHÀ CUNG ỨNG UY TÍN 23 NĂM</span>
+    <h1>Giải pháp cung ứng <em>Đồng & Hợp kim đồng</em> cho ngành công nghiệp</h1>
+    <p>Đồng cathode, thanh·dải·ống đồng và các mác hợp kim đồng thau, đồng phốt pho — nguồn cung ổn định, chất lượng chứng nhận CO/CQ, giao hàng toàn quốc và xuất khẩu.</p>
+    <div class="hero-ind" aria-label="Ngành sử dụng sản phẩm">
+      <span>Cơ khí kim khí</span><span>Điện</span><span>Xây dựng</span><span>Quảng cáo</span><span>Nội thất</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-copper btn-shine" href="#lien-he">📋 Yêu cầu báo giá</a>
+      <a class="btn btn-outline" style="border-color:#fff;color:#fff" href="#san-pham">Khám phá sản phẩm</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="container">
+    <div class="stat"><h2><span class="num" data-target="23" data-suffix="+">0</span></h2><p>Năm kinh nghiệm</p></div>
+    <div class="stat"><h2><span class="num" data-target="100" data-suffix="%">0%</span></h2><p>CO/CQ từng lô hàng</p></div>
+    <div class="stat"><h2><span class="num" data-target="800" data-suffix="+">0</span></h2><p>Khách hàng doanh nghiệp</p></div>
+    <div class="stat"><h2><span class="num" data-target="24" data-suffix="h">0h</span></h2><p>Báo giá nhanh chóng</p></div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="san-pham">
+  <div class="container">
+    <div class="section-head">
+      <span class="badge">DANH MỤC SẢN PHẨM</span>
+      <h2>Đa dạng sản phẩm — Đáp ứng mọi nhu cầu</h2>
+      <p>Từ đồng nguyên chất đến hợp kim chuyên dụng, đầy đủ chứng từ CO / CQ theo từng lô hàng</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal" data-delay="0">
+        <div class="card-img"><img src="dong-cathode.jpg" alt="Đồng Cathode 99.99%" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Đồng Cathode 99.99%</h3>
+          <p>Đồng điện phân cấp A Cu-CATH-1, độ tinh khiết 99.99%, thanh trùng 250kg — nguyên liệu nền cho mọi ngành.</p>
+        </div>
+      </div>
+      <div class="card reveal from-up" data-delay="0.12">
+        <div class="card-img"><img src="dong-thanh.jpg" alt="Thanh, dải đồng" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Thanh·Dải đồng</h3>
+          <p>Copper rod Φ6–Φ300mm, thanh busbar, dải cuộn T2/ETP/C10100 — dùng cho điện, cơ khí, chế biến gỗ.</p>
+        </div>
+      </div>
+      <div class="card reveal from-right" data-delay="0.24">
+        <div class="card-img"><img src="dong-thau.jpg" alt="Đồng thau (Brass)" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Đồng Thau (Brass)</h3>
+          <p>H59, H62, H65, C2600, C3600 — tấm, thanh, thanh trục, độ bền cao cho chi tiết cơ khí chính xác.</p>
+        </div>
+      </div>
+      <div class="card reveal" data-delay="0">
+        <div class="card-img"><img src="hop-kim-chuyen-dung.jpg" alt="Hợp kim chuyên dụng" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Hợp kim chuyên dụng</h3>
+          <p>Đồng phốt pho C5191, C5210; đồng tellurium; hợp kim Niken — chống mài mòn, dẫn điện tối ưu.</p>
+        </div>
+      </div>
+      <div class="card reveal from-up" data-delay="0.12">
+        <div class="card-img"><img src="dong-tam.jpg" alt="Tấm, ống, dải đồng" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Tấm· Ống· Dải đồng</h3>
+          <p>Copper sheet/plate/strip, ống đồng lạnh — đa dạng quy cách, bán buôn lẫn bán lẻ theo kích thước khách hàng yêu cầu.</p>
+        </div>
+      </div>
+      <div class="card reveal from-right" data-delay="0.24">
+        <div class="card-img"><img src="tin.jpg" alt="Thiếc & hợp kim thiếc" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Thiếc & hợp kim thiếc</h3>
+          <p>Thiếc tinh luyện Sn99.85/99.9, thanh, thỏi, bột thiếc, que hàn — cho ngành điện tử, mạ điện, hàn linh kiện.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dòng "còn nữa" + CTA giữa -->
+    <div class="products-more reveal">
+      <p class="more-line"><span>✦</span> Và chúng tôi còn kinh doanh nhiều mặt hàng kim loại màu khác, hãy liên hệ với chúng tôi để biết thêm chi tiết <span>✦</span></p>
+      <a href="#lien-he" class="btn btn-copper btn-shine">Liên hệ ngay</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="ve-chung-toi">
+  <div class="container about-grid">
+    <div class="about-img reveal">
+      <div class="about-photo slideshow" id="slide-us">
+          <img class="on" src="Slideshow/slideshow-1.jpg" alt="Hoạt động của Đông Huyền 1">
+          <img src="Slideshow/slideshow-2.jpg" alt="Hoạt động của Đông Huyền 2">
+          <img src="Slideshow/slideshow-3.jpg" alt="Hoạt động của Đông Huyền 3">
+          <img src="Slideshow/slideshow-4.jpg" alt="Hoạt động của Đông Huyền 4">
+          <img src="Slideshow/slideshow-5.jpg" alt="Hoạt động của Đông Huyền 5">
+          <img src="Slideshow/slideshow-6.jpg" alt="Hoạt động của Đông Huyền 6">
+          <img src="Slideshow/slideshow-7.jpg" alt="Hoạt động của Đông Huyền 7">
+          <img src="Slideshow/slideshow-8.jpg" alt="Hoạt động của Đông Huyền 8">
+          <button class="slide-arrow prev" aria-label="Ảnh trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14.5 5.5 8 12 14.5 18.5"/></svg></button>
+          <button class="slide-arrow next" aria-label="Ảnh sau"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9.5 5.5 16 12 9.5 18.5"/></svg></button>
+          <div class="slide-dots" aria-label="Chọn ảnh"></div>
+        </div>
+      <div class="about-float"><b>23+</b><span>NĂM KINH NGHIỆM<br>NGÀNH KIM LOẠI MÀU</span></div>
+    </div>
+    <div class="about-text reveal from-right" data-delay="0.15">
+      <span class="badge">VÌ SAO CHỌN CHÚNG TÔI</span>
+      <h2>Đối tác đáng tin cậy cho chuỗi cung ứng của bạn</h2>
+      <p>Từ nguyên liệu đến thành phẩm, Đông Huyền đồng hành cùng khách hàng ở từng khâu: tư vấn mác vật liệu, cung ứng linh hoạt bán buôn lẫn bán lẻ theo kích thước và giao đúng tiến độ.</p>
+      <ul class="check-list">
+        <li><b>Nguồn cung ổn định</b> — hợp tác trực tiếp với các nhà máy luyện đồng lớn, đảm bảo tiến độ đơn hàng lớn.</li>
+        <li><b>Chất lượng chứng nhận</b> — CO/CQ đầy đủ từng lô hàng, thử nghiệm cơ lý & thành phần theo yêu cầu.</li>
+        <li><b>Giao hàng toàn quốc</b> — xuất kho tại Hà Nội, vận chuyển nhanh 24–72h tới mọi tỉnh thành.</li>
+        <li><b>Đồng hành dài hạn</b> — chính sách công nợ linh hoạt, hỗ trợ kỹ thuật vật liệu tận nơi.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section class="certs" id="chung-chi">
+  <div class="container">
+    <div class="cert-card reveal from-up" data-delay="0">
+      <span class="cert-tag">CQ / COA</span>
+      <h3>Chứng nhận chất lượng</h3>
+      <p>Phiếu kiểm tra chất lượng (Certificate of Quality) phát hành theo từng lô hàng từ nhà sản xuất: thành phần hóa học, cơ tính và dung sai kích thước được đo thực tế.</p>
+    </div>
+    <div class="cert-card reveal from-up" data-delay="0.1">
+      <span class="cert-tag">CO FORM E</span>
+      <h3>Chứng nhận xuất xứ ACFTA</h3>
+      <p>Giấy chứng nhận xuất xứ hàng hóa Form E (ASEAN&ndash;China Free Trade Area) do CCPIT cấp &mdash; hồ sơ chứng minh nguồn gốc cho từng lô nhập khẩu.</p>
+    </div>
+    <div class="cert-card reveal from-up" data-delay="0.2">
+      <span class="cert-tag">JIS H3100</span>
+      <h3>Tiêu chuẩn áp dụng</h3>
+      <p>Dải đồng / hợp kim đồng (đồng thau) được sản xuất và thử nghiệm theo tiêu chuẩn Công nghiệp Nhật Bản JIS H3100, mác C2680.</p>
+    </div>
+    <p class="certs-note reveal from-up" data-delay="0.3">Hồ sơ chứng từ đầy đủ (COA từng lô, CO Form E) được cung cấp khi khách hàng yêu cầu.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <h2>Cần báo giá trong 24 giờ?</h2>
+    <p>Gửi yêu cầu, đội ngũ kinh nghiệm của chúng tôi sẽ phản hồi báo giá tốt nhất kèm chứng từ chất lượng trong ngày.</p>
+    <a class="btn btn-white btn-shine" href="#lien-he">Nhận báo giá ngay →</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="lien-he">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <span class="badge">LIÊN HỆ</span>
+        <h2>Gửi yêu cầu báo giá</h2>
+        <p style="color:var(--muted);margin-bottom:26px">Vui lòng điền thông tin bên dưới. Chúng tôi sẽ liên hệ lại trong vòng 24 giờ làm việc. Bạn cũng có thể đến trực tiếp kho hàng hoặc gọi hotline để được tư vấn ngay.</p>
+        <div class="info-item"><span class="icon">📍</span><span>Kho hàng: Số 26A Hàng Đồng, phường Hoàn Kiếm, Hà Nội</span></div>
+        <div class="info-item"><span class="icon">📞</span><span>Hotline kinh doanh: <a href="tel:0986776667" style="color:inherit;font-weight:700;text-decoration:none">0986 776 667</a> / <a href="https://zalo.me/0986776667" target="_blank" rel="noopener" style="color:#0068ff;font-weight:700;text-decoration:none">Zalo</a></span></div>
+        <div class="info-item"><span class="icon">✉️</span><span><a href="mailto:donghuyen1967@gmail.com" style="color:inherit;font-weight:700;text-decoration:none">donghuyen1967@gmail.com</a></span></div>
+
+        <!-- Bản đồ Google Maps -->
+        <div class="map-wrap reveal">
+          <iframe src="https://www.google.com/maps?q=21.0363052,105.8476414&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ chỉ đường đến kho hàng"></iframe>
+          <div class="map-bar">
+            <span>📍 Số 26A Hàng Đồng, phường Hoàn Kiếm, Hà Nội</span>
+            <a href="https://maps.app.goo.gl/zPwq4u3SUsfe2VBF8" target="_blank" rel="noopener">Chỉ đường →</a>
+          </div>
+        </div>
+      </div>
+      <form action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="fbee47b8-0dac-4f89-b614-71d8e773cd73">
+        <input type="hidden" name="subject" value="Yêu cầu báo giá mới — Website Đông Huyền">
+        <input type="checkbox" name="bot honeypot" style="display:none" tabindex="-1" autocomplete="off">
+        <label>Họ tên *</label><input type="text" name="Họ tên" placeholder="Nguyễn Văn A" required>
+        <label>Số điện thoại *</label><input type="tel" name="Số điện thoại" placeholder="09xx xxx xxx" required>
+        <label>Doanh nghiệp</label><input type="text" name="Doanh nghiệp" placeholder="Công ty TNHH...">
+        <label>Sản phẩm quan tâm *</label>
+        <input type="text" name="Sản phẩm quan tâm" required placeholder="VD: Đồng Cathode, thanh đồng T2… hoặc ghi tên mặt hàng bạn cần tìm">
+        <label>Số lượng ước tính</label><input type="text" name="Số lượng ước tính" placeholder="VD: 500 kg, 2 tấn…">
+        <label>Nội dung</label><textarea name="Nội dung" rows="3" placeholder="Quy cách, mác, đích hàng..."></textarea>
+        <button class="btn btn-copper btn-shine" type="submit">Gửi yêu cầu báo giá</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px"><img src="logo-light.png" alt="Công ty TNHH Thương mại và Dịch vụ Đông Huyền — Copper & Alloys"></div>
+        <p>Nhà cung ứng đồng & hợp kim đồng hàng đầu Việt Nam. Chất lượng — Tiến độ — Uy tín.</p>
+      </div>
+      <div><h4>Sản phẩm</h4><ul><li><a href="#">Đồng Cathode</a></li><li><a href="#">Thanh·Dải</a></li><li><a href="#">Đồng Thau</a></li><li><a href="#">Thiếc</a></li></ul></div>
+      <div><h4>Công ty</h4><ul><li><a href="#">Giới thiệu</a></li><li><a href="#chung-chi">Chứng Chỉ</a></li></ul></div>
+      <div><h4>Liên hệ</h4><ul>
+        <li style="line-height:1.7">📍 <strong>Địa chỉ:</strong> Số 26A Hàng Đồng, phường Hoàn Kiếm, Hà Nội</li>
+        <li style="line-height:1.7">📞 <strong>Hotline:</strong> <a href="tel:0986776667">0986 776 667</a></li>
+        <li style="line-height:1.7">✉️ <strong>Email:</strong> <a href="mailto:donghuyen1967@gmail.com">donghuyen1967@gmail.com</a></li>
+      </ul></div>
+    </div>
+    <div class="copyright">© 2003–2026 Công ty TNHH Thương mại và Dịch vụ Đông Huyền — MST: 0101347826</div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Về đầu trang" title="Về đầu trang">↑</button>
+
+<a class="fab-call" href="tel:0986776667" aria-label="Gọi điện hotline" title="Gọi ngay: 0986 776 667"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.39 21 3 13.61 3 4.5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.59a1 1 0 01-.25 1.01l-2.2 2.19z"/></svg></a>
+<a class="fab-zalo" href="https://zalo.me/0986776667" target="_blank" rel="noopener" aria-label="Chat Zalo" title="Chat Zalo: 0986 776 667"><img src="zalo-icon.png" alt="Zalo" width="52" height="52"></a>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  var nums = Array.prototype.slice.call(document.querySelectorAll('.stat .num'));
+
+  function setFinalNumbers(){
+    nums.forEach(function(el){
+      el.textContent = Number(el.dataset.target).toLocaleString('vi-VN') + (el.dataset.suffix || '');
+    });
+  }
+
+  // 0) Header tự ẩn khi cuộn xuống, hiện lại khi cuộn lên
+  var headerEl = document.querySelector('header');
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  function onScroll(){
+    var y = window.scrollY || 0;
+    if(y > lastY && y > 200){
+      headerEl.classList.add('header-hidden');     // đang cuộn xuống và đã qua 200px
+    } else if(y < lastY || y <= 0){
+      headerEl.classList.remove('header-hidden');  // cuộn lên hoặc ở đầu trang
+    }
+    lastY = y;
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(onScroll); }
+  }, {passive: true});
+
+  // 0b) Scroll mượt khi bấm nút anchor — nhanh (350–700ms) nhưng vẫn êm,
+  //      trừ luôn phần header sticky để tiêu đề mục không bị che
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if(id.length < 2) return;
+      var target = document.querySelector(id);
+      if(!target) return;
+      e.preventDefault();
+      var top = target.getBoundingClientRect().top + window.scrollY - headerEl.offsetHeight - 12;
+      if(reduce){ window.scrollTo(0, top); return; }
+      var start = window.scrollY;
+      var dist = top - start;
+      // tốc độ tỉ lệ với quãng đường nhưng nằm trong khoảng 350–700ms
+      var dur = Math.min(700, Math.max(350, Math.abs(dist) * 0.45));
+      var t0 = null, cancelled = false;
+      function bail(){ cancelled = true; }
+      window.addEventListener('wheel', bail, {passive: true, once: true});
+      window.addEventListener('touchstart', bail, {passive: true, once: true});
+      function step(ts){
+        if(cancelled) return;
+        if(t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        // easeInOutCubic: khởi động êm, giữa hành trình nhanh, đáp xuống nhẹ
+        var eased = p < 0.5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2;
+        window.scrollTo(0, start + dist * eased);
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  });
+
+  // Người dùng bật "giảm chuyển động" hoặc trình duyệt cũ -> hiển thị ngay, không animation
+  if(reduce || !('IntersectionObserver' in window)){
+    reveals.forEach(function(el){ el.classList.remove('reveal','from-right','from-up'); });
+    setFinalNumbers();
+    return;
+  }
+
+  // 1) Slide-in + fade khi cuộn tới — và CHẠY LẠI khi cuộn quay lại
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var el = e.target;
+      if(el.dataset.delay) el.style.animationDelay = el.dataset.delay + 's';
+      if(e.isIntersecting){
+        el.classList.add('visible');      // vào khung nhìn -> animation chạy
+      } else {
+        el.classList.remove('visible');   // rời khung nhìn -> reset về ẩn
+      }
+    });
+  }, {threshold: 0.15, rootMargin: '0px 0px -40px 0px'});
+  reveals.forEach(function(el){ io.observe(el); });
+
+  // 2) Đếm số 2 giây — cuộn qua rồi quay lại là đếm lại từ 0
+  var statsEl = document.querySelector('.stats');
+  var running = false;
+  function resetNumbers(){
+    running = false;
+    nums.forEach(function(el){
+      el.textContent = '0' + (el.dataset.suffix || '');
+    });
+  }
+  function runCount(){
+    if(running) return;
+    running = true;
+    nums.forEach(function(el){
+      var target = parseFloat(el.dataset.target);
+      var suffix = el.dataset.suffix || '';
+      var dur = 2000, start = null;
+      function step(ts){
+        if(start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
+        el.textContent = Math.round(target * eased).toLocaleString('vi-VN') + suffix;
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  var io2 = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        runCount();
+      } else {
+        resetNumbers();   // cuộn mất -> trả số về 0, lần sau vào lại sẽ đếm tiếp
+      }
+    });
+  }, {threshold: 0.4});
+  io2.observe(statsEl);
+
+  // 3) Nút trở về đầu trang: hiện sau khi cuộn qua 400px, bấm để trượt ngược lên
+  var toTop = document.getElementById('toTop');
+  function toggleTop(){
+    if((window.scrollY || 0) > 400) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }
+  window.addEventListener('scroll', toggleTop, {passive: true});
+  toggleTop();
+
+  // 4) Nút Zalo & gọi điện: luôn hiện từ đầu trang, ẩn đi khi cuộn tới section Liên hệ
+  var contactSec = document.getElementById('lien-he');
+  if(contactSec){
+    var io3 = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting) document.body.classList.add('at-contact');
+        else document.body.classList.remove('at-contact');
+      });
+    }, {threshold: 0.2});
+    io3.observe(contactSec);
+  }
+  toTop.addEventListener('click', function(){
+    if(reduce){ window.scrollTo(0, 0); return; }
+    var start = window.scrollY;
+    var dur = Math.min(700, Math.max(350, start * 0.45));
+    var t0 = null;
+    function step(ts){
+      if(t0 === null) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var eased = p < 0.5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2;
+      window.scrollTo(0, start * (1 - eased));
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('slide-us'); if(!box) return;
+  var imgs=box.querySelectorAll('img'), dots=box.querySelector('.slide-dots'), cur=0;
+  function go(n){
+    cur=(n+imgs.length)%imgs.length;
+    for(var i=0;i<imgs.length;i++) imgs[i].classList.toggle('on',i===cur);
+    for(var j=0;j<dots.children.length;j++) dots.children[j].classList.toggle('on',j===cur);
+  }
+  for(var i=0;i<imgs.length;i++){
+    var b=document.createElement('button');
+    b.setAttribute('data-i',i); b.setAttribute('aria-label','Ảnh '+(i+1));
+    b.onclick=function(){go(parseInt(this.getAttribute('data-i'),10));};
+    dots.appendChild(b);
+  }
+  box.querySelector('.slide-arrow.prev').onclick=function(){go(cur-1);};
+  box.querySelector('.slide-arrow.next').onclick=function(){go(cur+1);};
+  go(0);
+  setInterval(function(){go(cur+1);},4000);
+})();
+</script>
+<div class="thanks-modal" id="thanks-modal" role="dialog" aria-modal="true" aria-labelledby="thanks-title">
+  <div class="thanks-box">
+    <div class="thanks-icon">✅</div>
+    <h3 id="thanks-title">Cảm ơn quý khách đã đăng ký báo giá!</h3>
+    <p>Thông tin của bạn đã được gửi thành công. Chúng tôi sẽ liên hệ lại trong vòng <strong>24 giờ làm việc</strong>.</p>
+    <p class="thanks-sub">Cần gấp hơn? Nhắn Zalo hoặc gọi hotline cho chúng tôi ngay bên dưới.</p>
+    <div class="thanks-actions">
+      <a class="btn btn-copper" href="https://zalo.me/0986776667" target="_blank" rel="noopener">Chat Zalo</a>
+      <a class="btn btn-outline" href="tel:0986776667">Gọi hotline</a>
+      <button type="button" class="thanks-close" id="thanks-close">Đóng lại</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var modal=document.getElementById('thanks-modal'), closeBtn=document.getElementById('thanks-close');
+  function showThanks(){modal.classList.add('show');document.body.style.overflow='hidden';}
+  function hideThanks(){modal.classList.remove('show');document.body.style.overflow='';}
+  closeBtn.addEventListener('click',hideThanks);
+  modal.addEventListener('click',function(e){if(e.target===modal)hideThanks();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideThanks();});
+  var form=document.querySelector('form[action*="web3forms"]');
+  if(!form) return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var btn=form.querySelector('button[type=submit]'), label=btn.textContent;
+    btn.disabled=true; btn.textContent='Đang gửi…';
+    var data={};
+    form.querySelectorAll('input[name],textarea[name]').forEach(function(el){
+      if(el.name && el.name!=='bot honeypot' && el.value!=='') data[el.name]=el.value;
+    });
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json();})
+      .then(function(res){
+        if(res && res.success){ showThanks(); form.reset(); }
+        else { nativePost(); }
+      })
+      .catch(function(){ nativePost(); });
+    function nativePost(){
+      // ajax fail (mạng/CORS) → để form POST thẳng như cũ, dữ liệu vẫn tới mail
+      form.removeEventListener('submit',arguments.callee);
+      form.submit();
+    }
+  });
+})();
+</script>
+</body>
+</html>
