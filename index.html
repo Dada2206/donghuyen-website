@@ -249,6 +249,22 @@
   gtag('js', new Date());
   gtag('config', 'AW-18628968374');
 </script>
+<!-- Conversion click events — Google Ads AW-18628968374, label theo data-cta -->
+<script>
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-cta]') : null;
+    if (!a) return;
+    var labels = {
+      phone: 'AW-18628968374/e2RdCLjz4cwdELb__BJF',
+      zalo:  'AW-18628968374/uEWLCLzvz4cwdELb__BJF',
+      maps:  'AW-18628968374/EVEDCL7z4cwdELb__BJF'
+    };
+    var send_to = labels[a.getAttribute('data-cta')];
+    if (send_to && window.gtag) {
+      gtag('event', 'conversion', { send_to: send_to, value: 1.0, currency: 'VND' });
+    }
+  });
+</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
